@@ -23,12 +23,13 @@ jobs:
       - name: Portlibs
         run: dkp-pacman -Q | grep -E 'switch-(curl|zlib|mbedtls|.*minizip)' || true
 
-      # Ultrahand 2.6.4 needs a libnx newer than the one of the image (omm,
-      # NacpStruct.lang_data): libnx b156b477 (2026-10-19, after v4.12.0).
+      # Ultrahand 2.6.4 is built with the libnx fork of its author (omm,
+      # NacpStruct.lang_data, BtmConnectedDeviceV13): the libnx of the image is
+      # too old and switchbrew/libnx master renamed some of them.
       - name: libnx
         run: |
-          git clone --filter=blob:none https://github.com/switchbrew/libnx.git /tmp/libnx
-          git -C /tmp/libnx checkout b156b477
+          git clone --filter=blob:none https://github.com/ppkantorski/libnx.git /tmp/libnx
+          git -C /tmp/libnx checkout b5e84ea076bd9388c2b21624ac5126c6f99b2d48
           make -C /tmp/libnx/nx -j"$(nproc)"
           make -C /tmp/libnx/nx install
 
