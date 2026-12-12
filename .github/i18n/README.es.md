@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="../logo.png" alt="Ultrahand Overlay logo" width="96">
+
 # Ultrahand Overlay — rachosol fork
 
 **Ultrahand 2.6.4 con la solicitud de bloqueo parental que permite a NS Parental Control mostrar su pantalla de bloqueo a pantalla completa.**
@@ -11,7 +13,7 @@
 [![License](https://img.shields.io/badge/License-GPL--2.0-189c11?style=for-the-badge)](../../LICENSE)
 [![Build](https://img.shields.io/github/actions/workflow/status/rachosol/Ultrahand-Overlay/build-parental-lock.yml?branch=rachosol%2Fparental-lock&style=for-the-badge&label=Build)](https://github.com/rachosol/Ultrahand-Overlay/actions/workflows/build-parental-lock.yml)
 
-<p><a href="../README.md">English</a> · <strong>Español</strong> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
+<p><a href="../README.md">English</a> · <strong>Español</strong> · <a href="README.pt.md">Português</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.ru.md">Русский</a></p>
 
 </div>
 
@@ -102,7 +104,7 @@ make -j"$(nproc)"
 
 El resultado es `ovlmenu.ovl` en la raíz del repositorio. El menú también necesita las portlibs `switch-curl`, `switch-zlib`, `switch-mbedtls` y minizip, que la imagen devkita64 ya incluye.
 
-**CI:** [`.github/workflows/build-parental-lock.yml`](../workflows/build-parental-lock.yml) se ejecuta en cada push a ramas `rachosol/**` y de forma manual. Compila dentro de `devkitpro/devkita64:latest`, instala el fork de libnx indicado arriba, ejecuta `make`, imprime `sha256sum ovlmenu.ovl` y sube el artefacto `ovlmenu-parental-lock`.
+**CI:** [`.github/workflows/build-parental-lock.yml`](https://github.com/rachosol/Ultrahand-Overlay/blob/rachosol/parental-lock/.github/workflows/build-parental-lock.yml) se ejecuta en cada push a ramas `rachosol/**` y de forma manual. Compila dentro de `devkitpro/devkita64:latest`, instala el fork de libnx indicado arriba, ejecuta `make`, imprime `sha256sum ovlmenu.ovl` y sube el artefacto `ovlmenu-parental-lock`.
 
 ---
 

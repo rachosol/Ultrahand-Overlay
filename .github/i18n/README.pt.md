@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="../logo.png" alt="Ultrahand Overlay logo" width="96">
+
 # Ultrahand Overlay — rachosol fork
 
 **Ultrahand 2.6.4 com a solicitação de bloqueio parental que permite ao NS Parental Control exibir sua tela de bloqueio em tela cheia.**
@@ -11,7 +13,7 @@
 [![License](https://img.shields.io/badge/License-GPL--2.0-189c11?style=for-the-badge)](../../LICENSE)
 [![Build](https://img.shields.io/github/actions/workflow/status/rachosol/Ultrahand-Overlay/build-parental-lock.yml?branch=rachosol%2Fparental-lock&style=for-the-badge&label=Build)](https://github.com/rachosol/Ultrahand-Overlay/actions/workflows/build-parental-lock.yml)
 
-<p><a href="../README.md">English</a> · <a href="README.es.md">Español</a> · <strong>Português (Brasil)</strong></p>
+<p><a href="../README.md">English</a> · <a href="README.es.md">Español</a> · <strong>Português</strong> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.ru.md">Русский</a></p>
 
 </div>
 
@@ -102,7 +104,7 @@ make -j"$(nproc)"
 
 O resultado é o `ovlmenu.ovl` na raiz do repositório. O menu também precisa das portlibs `switch-curl`, `switch-zlib`, `switch-mbedtls` e minizip, que a imagem devkita64 já inclui.
 
-**CI:** [`.github/workflows/build-parental-lock.yml`](../workflows/build-parental-lock.yml) roda a cada push em branches `rachosol/**` e manualmente. Compila dentro de `devkitpro/devkita64:latest`, instala o fork da libnx acima, executa `make`, imprime `sha256sum ovlmenu.ovl` e envia o artefato `ovlmenu-parental-lock`.
+**CI:** [`.github/workflows/build-parental-lock.yml`](https://github.com/rachosol/Ultrahand-Overlay/blob/rachosol/parental-lock/.github/workflows/build-parental-lock.yml) roda a cada push em branches `rachosol/**` e manualmente. Compila dentro de `devkitpro/devkita64:latest`, instala o fork da libnx acima, executa `make`, imprime `sha256sum ovlmenu.ovl` e envia o artefato `ovlmenu-parental-lock`.
 
 ---
 
