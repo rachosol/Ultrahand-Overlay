@@ -1,0 +1,38 @@
+name: Build ovlmenu (parental lock)
+
+# rachosol: builds ovlmenu.ovl from this fork (Ultrahand 2.6.4 + the parental
+# lock request of NS Parental Control, see lib/libultrahand).
+
+on:
+  push:
+    branches: ["rachosol/**"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkita64:latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Portlibs
+        run: |
+          dkp-pacman -Sy --noconfirm --needed switch-curl switch-zlib switch-mbedtls switch-libminizip || \
+          dkp-pacman -Sy --noconfirm --needed switch-curl switch-zlib switch-mbedtls switch-minizip
+
+      - name: Build
+        run: make -j"$(nproc)"
+
+      - name: Checksum
+        run: sha256sum ovlmenu.ovl
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: ovlmenu-parental-lock
+          path: ovlmenu.ovl
+          if-no-files-found: error
