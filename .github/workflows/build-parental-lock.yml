@@ -19,10 +19,9 @@ jobs:
         with:
           submodules: recursive
 
+      # pkg.devkitpro.org refuses GitHub Actions (403): use the libraries of the image
       - name: Portlibs
-        run: |
-          dkp-pacman -Sy --noconfirm --needed switch-curl switch-zlib switch-mbedtls switch-libminizip || \
-          dkp-pacman -Sy --noconfirm --needed switch-curl switch-zlib switch-mbedtls switch-minizip
+        run: dkp-pacman -Q | grep -E 'switch-(curl|zlib|mbedtls|.*minizip)' || true
 
       - name: Build
         run: make -j"$(nproc)"
